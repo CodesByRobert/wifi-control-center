@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="WiFi Center">
+  <meta name="description" content="Administrador local de red Wi-Fi.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./css/tokens.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <title>WiFi Control Center</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" aria-label="WiFi Control Center, inicio">
+        <span class="brand-mark" aria-hidden="true">⌁</span>
+        <span><strong>WiFi Control</strong><small>Centro de red local</small></span>
+      </a>
+      <div class="topbar-actions">
+        <span class="connection-pill"><i></i><span id="local-status">Modo autónomo</span></span>
+        <button class="icon-button" id="theme-toggle" type="button" aria-label="Cambiar apariencia" title="Cambiar apariencia">◐</button>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="view active" id="view-inicio" aria-labelledby="page-title">
+        <div class="page-heading">
+          <div><p class="eyebrow">TU RED, EN UN SOLO LUGAR</p><h1 id="page-title">Resumen</h1><p class="muted">Supervisa y organiza tu red local.</p></div>
+          <span class="date-chip" id="today-label">Panel local</span>
+        </div>
+
+        <section class="network-banner">
+          <div class="network-symbol" aria-hidden="true">⌁</div>
+          <div class="network-copy"><span class="overline">ESTADO DE INTERNET</span><strong id="internet-status">Sin comprobar</strong><small id="internet-detail">No se ha ejecutado una prueba de conectividad.</small></div>
+          <span class="status-dot neutral" id="internet-dot" aria-hidden="true"></span>
+        </section>
+
+        <div class="section-heading"><h2>Vista general</h2><span class="muted small">Datos disponibles</span></div>
+        <div class="overview-grid">
+          <button class="overview-card" data-view="dispositivos" type="button"><span class="card-icon blue">▦</span><span class="card-label">Dispositivos</span><strong id="device-count">0</strong><small>Registrados manualmente</small><span class="card-arrow">↗</span></button>
+          <button class="overview-card" data-view="wifi" type="button"><span class="card-icon violet">⌁</span><span class="card-label">Red principal</span><strong class="card-status">Sin datos</strong><small>Información no consultada</small><span class="card-arrow">↗</span></button>
+          <button class="overview-card" data-view="wifi" type="button"><span class="card-icon teal">◎</span><span class="card-label">Red de invitados</span><strong class="card-status">Sin datos</strong><small>Requiere fuente compatible</small><span class="card-arrow">↗</span></button>
+          <button class="overview-card" data-view="seguridad" type="button"><span class="card-icon amber">◇</span><span class="card-label">Seguridad</span><strong class="card-status">Sin evaluar</strong><small>Sin alertas inventadas</small><span class="card-arrow">↗</span></button>
+        </div>
+
+        <div class="section-heading"><h2>Diagnóstico</h2><span class="source-tag">Modo autónomo</span></div>
+        <section class="diagnostic-card">
+          <div><span class="card-icon blue">⌁</span><div><strong>Conectividad a Internet</strong><p class="muted small" id="diagnostic-detail">La conexión todavía no se ha comprobado.</p></div></div>
+          <button class="primary-button" id="check-connection" type="button">Comprobar conexión</button>
+          <p class="footnote">Esta comprobación básica no mide velocidad ni descubre dispositivos de la red.</p>
+        </section>
+      </section>
+
+      <section class="view" id="view-dispositivos" aria-labelledby="devices-title">
+        <div class="page-heading"><div><p class="eyebrow">INVENTARIO LOCAL</p><h1 id="devices-title">Dispositivos</h1><p class="muted">Organiza los equipos que reconoces en tu red.</p></div><button class="primary-button" id="add-device" type="button">＋ Añadir</button></div>
+        <div class="info-strip"><span>ⓘ</span><p>Este inventario es manual. No representa un escaneo automático de tu router.</p></div>
+        <div class="device-toolbar"><strong id="inventory-label">Tu inventario <span id="inventory-count">0</span></strong><button class="text-button" id="export-devices" type="button">Exportar JSON</button></div>
+        <div id="device-list" class="device-list"><div class="empty-state"><span class="empty-icon">▦</span><strong>Aún no hay dispositivos</strong><p>Añade los equipos que quieras tener organizados en tu inventario local.</p><button class="secondary-button" id="empty-add" type="button">Añadir primer dispositivo</button></div></div>
+      </section>
+
+      <section class="view" id="view-wifi" aria-labelledby="wifi-title">
+        <div class="page-heading"><div><p class="eyebrow">CONFIGURACIÓN DE RED</p><h1 id="wifi-title">Mi WiFi</h1><p class="muted">Información disponible sobre tus redes.</p></div></div>
+        <div class="feature-card"><span class="card-icon violet">⌁</span><h2>Red principal</h2><p class="muted">Todavía no hay una fuente conectada que permita consultar automáticamente los datos de esta red.</p><span class="source-tag">Sin datos</span></div>
+        <div class="feature-card"><span class="card-icon teal">◎</span><h2>Red de invitados</h2><p class="muted">La disponibilidad de esta función depende de las capacidades verificadas del router o de una integración autorizada.</p><span class="source-tag">No verificado</span></div>
+      </section>
+
+      <section class="view" id="view-seguridad" aria-labelledby="security-title">
+        <div class="page-heading"><div><p class="eyebrow">SUPERVISIÓN</p><h1 id="security-title">Seguridad</h1><p class="muted">Revisa la información registrada sobre tu red.</p></div></div>
+        <div class="feature-card"><span class="card-icon amber">◇</span><h2>Estado de seguridad</h2><p class="muted">Todavía no hay una fuente de datos conectada para evaluar dispositivos activos o eventos de red.</p><span class="source-tag">Sin evaluar</span></div>
+        <div class="feature-card"><h2>Registro de actividad</h2><div class="empty-inline">No hay eventos registrados.</div></div>
+      </section>
+
+      <section class="view" id="view-mas" aria-labelledby="more-title">
+        <div class="page-heading"><div><p class="eyebrow">PREFERENCIAS</p><h1 id="more-title">Más</h1><p class="muted">Información y configuración de la aplicación.</p></div></div>
+        <div class="feature-card"><h2>WiFi Control Center</h2><p class="muted">Versión inicial · PWA autónoma</p><p class="small muted">Los datos del inventario se guardan en este navegador.</p></div>
+        <button class="settings-row" id="clear-data" type="button"><span><strong>Borrar inventario local</strong><small>Elimina los dispositivos guardados en este navegador.</small></span><span>›</span></button>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación principal">
+      <button class="nav-item active" data-view="inicio" type="button"><span>⌂</span><small>Inicio</small></button>
+      <button class="nav-item" data-view="dispositivos" type="button"><span>▦</span><small>Equipos</small></button>
+      <button class="nav-item" data-view="wifi" type="button"><span>⌁</span><small>Mi WiFi</small></button>
+      <button class="nav-item" data-view="seguridad" type="button"><span>◇</span><small>Seguridad</small></button>
+      <button class="nav-item" data-view="mas" type="button"><span>•••</span><small>Más</small></button>
+    </nav>
+  </div>
+
+  <dialog id="device-dialog" class="modal">
+    <form id="device-form" method="dialog">
+      <div class="modal-heading"><div><p class="eyebrow">INVENTARIO MANUAL</p><h2>Añadir dispositivo</h2></div><button class="icon-button" id="close-dialog" type="button" aria-label="Cerrar">×</button></div>
+      <label>Nombre o alias<input name="name" maxlength="60" required placeholder="Ej. Mi televisor" autocomplete="off"></label>
+      <label>Tipo de dispositivo<select name="category"><option value="phone">Celular</option><option value="tv">Televisor</option><option value="computer">Computador</option><option value="laptop">Portátil</option><option value="tablet">Tablet</option><option value="console">Consola</option><option value="camera">Cámara</option><option value="speaker">Altavoz inteligente</option><option value="smart">Dispositivo inteligente</option><option value="unknown">Desconocido</option></select></label>
+      <label>Dirección IP <span class="optional">Opcional</span><input name="ip" inputmode="decimal" placeholder="192.168.1.x"></label>
+      <label>Notas <span class="optional">Opcional</span><textarea name="notes" rows="2" maxlength="240" placeholder="Información adicional"></textarea></label>
+      <div class="modal-actions"><button class="secondary-button" id="cancel-device" type="button">Cancelar</button><button class="primary-button" type="submit">Guardar dispositivo</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
