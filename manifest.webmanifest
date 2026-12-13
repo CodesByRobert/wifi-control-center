@@ -1,0 +1,13 @@
+{
+  "id": "./",
+  "name": "WiFi Control Center",
+  "short_name": "WiFi Center",
+  "description": "Administrador local de red Wi-Fi",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f6fa",
+  "theme_color": "#f4f6fa"
+}
